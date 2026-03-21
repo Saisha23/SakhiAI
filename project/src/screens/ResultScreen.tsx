@@ -7,11 +7,18 @@ interface ResultScreenProps {
   userInput: UserInput;
   onStartOver: () => void;
   onDownloadReport?: () => void;
+  onLocateNearestClinic?: () => void;
 }
 
-function ResultScreen({ language, userInput, onStartOver, onDownloadReport }: ResultScreenProps) {
+function ResultScreen({
+  language,
+  userInput,
+  onStartOver,
+  onDownloadReport,
+  onLocateNearestClinic
+}: ResultScreenProps) {
   const t = translations[language];
-  const result = generateResult(userInput);
+  const result = generateResult(userInput, language);
 
   const getUrgencyColor = (urgency: string) => {
     switch (urgency) {
@@ -133,6 +140,11 @@ function ResultScreen({ language, userInput, onStartOver, onDownloadReport }: Re
           <button className="secondary-btn download-btn" onClick={onDownloadReport}>
             {t.downloadReport}
           </button>
+          {result.urgency === 'urgent' && (
+            <button className="secondary-btn clinic-btn" onClick={onLocateNearestClinic}>
+              {t.locateNearestClinic}
+            </button>
+          )}
         </div>
       </div>
     </div>

@@ -1,7 +1,10 @@
-import type { UserInput, Result } from '../types';
+import type { UserInput, Result, Language } from '../types';
 import { bodyAreas } from '../data/symptoms';
+import { translations } from '../data/translations';
+import { getSymptomName } from '../data/symptomTranslations';
 
-export function generateResult(input: UserInput): Result {
+export function generateResult(input: UserInput, language: Language): Result {
+  const t = translations[language];
   const selectedArea = bodyAreas.find(area => area.id === input.selectedBodyPart);
   const selectedSymptomObjects = selectedArea?.symptoms.filter(s =>
     input.selectedSymptoms.includes(s.id)
@@ -21,58 +24,43 @@ export function generateResult(input: UserInput): Result {
   const riskScore = calculateRiskScore(selectedSymptomObjects, input.isPregnant);
 
   // Generate condition tags
-  const conditionTags = generateConditionTags(selectedArea, selectedSymptomObjects, urgency);
+  const conditionTags = generateConditionTags(selectedArea, selectedSymptomObjects, urgency, language);
 
   // Check for pregnancy alert
-  const hasPregnancyAlert = input.isPregnant && urgency !== 'normal';
+  const hasPregnancyAlert = !!input.isPregnant && urgency !== 'normal';
 
-  const symptomNames = selectedSymptomObjects.map(s => s.name).join(', ');
+  const symptomNames = selectedSymptomObjects.map(s => getSymptomName(s.id, language)).join(', ');
 
   const explanations = {
-    urgent: `The symptoms you've reported (${symptomNames}) require immediate medical attention. These could indicate a serious condition that needs prompt evaluation by a healthcare provider.`,
-    attention: `The symptoms you've described (${symptomNames}) should be evaluated by a doctor soon. While not immediately life-threatening, they require professional medical assessment.`,
-    normal: `The symptoms you've mentioned (${symptomNames}) are generally mild. However, if they persist or worsen, please consult a healthcare provider.`
+    urgent: `${t.urgentExplanation} (${symptomNames})`,
+    attention: `${t.attentionExplanation} (${symptomNames})`,
+    normal: `${t.normalExplanation} (${symptomNames})`
   };
 
   const recommendationsByUrgency = {
-    urgent: [
-      'Visit the nearest emergency room or hospital immediately',
-      'Do not delay seeking medical care',
-      'Have someone accompany you if possible',
-      'Bring any medications you are currently taking'
-    ],
-    attention: [
-      'Schedule an appointment with your doctor within 2-3 days',
-      'Monitor your symptoms and note any changes',
-      'Rest and stay hydrated',
-      'Avoid strenuous activities until evaluated'
-    ],
-    normal: [
-      'Get adequate rest and sleep (7-8 hours)',
-      'Stay well hydrated (8-10 glasses of water daily)',
-      'Eat a balanced, nutritious diet',
-      'Practice stress management techniques',
-      'Monitor symptoms and seek care if they worsen'
-    ]
+    urgent: t.urgentRecommendations,
+    attention: t.attentionRecommendations,
+    normal: t.normalRecommendations
   };
 
   const doctorAdviceByUrgency = {
-    urgent: 'Seek immediate medical care. Go to the emergency room or call emergency services.',
-    attention: 'Book an appointment with your doctor within the next 2-3 days for evaluation.',
-    normal: 'If symptoms persist for more than a week or worsen, consult your doctor.'
+    urgent: t.urgentDoctorAdvice,
+    attention: t.attentionDoctorAdvice,
+    normal: t.normalDoctorAdvice
   };
 
-  const preventiveScreenings = [
-    'Annual health check-up and blood tests',
-    'Breast self-examination monthly',
-    'Pap smear every 3 years (for women 21-65)',
-    'Mammogram (for women 40+)',
-    'Blood pressure and diabetes screening',
-    'Thyroid function test',
-  ];
+  const preventiveScreenings = t.generalScreenings
+    .split(',')
+    .map((item: string) => item.trim())
+    .filter((item: string) => item.length > 0);
 
   if (input.isPregnant) {
-    preventiveScreenings.unshift('Regular prenatal check-ups', 'Ultrasound scans as advised');
+    preventiveScreenings.unshift(
+      ...t.pregnancyScreenings
+        .split(',')
+        .map((item: string) => item.trim())
+        .filter((item: string) => item.length > 0)
+    );
   }
 
   return {
@@ -105,29 +93,35 @@ function calculateRiskScore(symptoms: typeof bodyAreas[0]['symptoms'], isPregnan
   return Math.min(100, score);
 }
 
-function generateConditionTags(area: typeof bodyAreas[0] | undefined, symptoms: typeof bodyAreas[0]['symptoms'], urgency: string): string[] {
+function generateConditionTags(
+  area: typeof bodyAreas[0] | undefined,
+  symptoms: typeof bodyAreas[0]['symptoms'],
+  urgency: string,
+  language: Language
+): string[] {
+  const t = translations[language];
   const tags: string[] = [];
 
   if (!area) return tags;
 
   // Add body area tag
-  tags.push(`${area.name} related`);
+  tags.push(`${t[area.id as keyof typeof t] || area.name} ${t.relatedTagSuffix}`);
 
   // Add urgency tag
   if (urgency === 'urgent') {
-    tags.push('High Priority');
+    tags.push(t.highPriority);
   } else if (urgency === 'attention') {
-    tags.push('Moderate Priority');
+    tags.push(t.moderatePriority);
   } else {
-    tags.push('Low Priority');
+    tags.push(t.lowPriority);
   }
 
   // Add symptom severity tags
   if (symptoms.some(s => s.severity === 'serious')) {
-    tags.push('Serious Symptoms');
+    tags.push(t.seriousSymptomsTag);
   }
   if (symptoms.some(s => s.severity === 'moderate')) {
-    tags.push('Moderate Symptoms');
+    tags.push(t.moderateSymptomsTag);
   }
 
   return tags;

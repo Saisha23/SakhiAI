@@ -41,9 +41,13 @@ function App() {
   };
 
   const handleDownloadReport = () => {
-    const result = generateResult(userInput);
+    const result = generateResult(userInput, userInput.language);
     const timestamp = new Date().toISOString().slice(0, 10);
     generatePDF(userInput.language, userInput, result, `SakhiAI-Report-${timestamp}.html`);
+  };
+
+  const handleLocateNearestClinic = () => {
+    window.open('https://www.google.com/maps/search/nearest+clinic/', '_blank', 'noopener,noreferrer');
   };
 
   return (
@@ -93,6 +97,7 @@ function App() {
           userInput={userInput}
           onStartOver={resetApp}
           onDownloadReport={handleDownloadReport}
+          onLocateNearestClinic={handleLocateNearestClinic}
         />
       )}
     </div>
