@@ -173,9 +173,8 @@ sakhi-ai/
 │       └── App.tsx         # Main app routing and state management
 │
 ├── sakhi.py                # Python backend / AI logic
-├── requirements.txt        # Python dependencies
 ├── README.md
-├── LICENSE
+├── gitignore
 ```
 
 ---
