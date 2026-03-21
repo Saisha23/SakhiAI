@@ -6,9 +6,10 @@ interface ResultScreenProps {
   language: Language;
   userInput: UserInput;
   onStartOver: () => void;
+  onDownloadReport?: () => void;
 }
 
-function ResultScreen({ language, userInput, onStartOver }: ResultScreenProps) {
+function ResultScreen({ language, userInput, onStartOver, onDownloadReport }: ResultScreenProps) {
   const t = translations[language];
   const result = generateResult(userInput);
 
@@ -30,9 +31,16 @@ function ResultScreen({ language, userInput, onStartOver }: ResultScreenProps) {
     }
   };
 
+  const getRiskLevel = (score: number) => {
+    if (score >= 70) return 'High';
+    if (score >= 40) return 'Moderate';
+    return 'Low';
+  };
+
   return (
     <div className="screen result-screen">
       <div className="content">
+        {/* Header with urgency badge */}
         <div className="result-header">
           <div
             className="urgency-badge"
@@ -42,6 +50,46 @@ function ResultScreen({ language, userInput, onStartOver }: ResultScreenProps) {
           </div>
         </div>
 
+        {/* Progress bar and risk score */}
+        <div className="result-metrics">
+          <div className="metric-card">
+            <div className="metric-label">{t.riskScore}</div>
+            <div className="metric-bar">
+              <div
+                className="metric-progress"
+                style={{
+                  width: `${result.riskScore}%`,
+                  backgroundColor: getUrgencyColor(result.urgency)
+                }}
+              />
+            </div>
+            <div className="metric-value">{result.riskScore}/100 - {getRiskLevel(result.riskScore)}</div>
+          </div>
+        </div>
+
+        {/* Condition tags */}
+        {result.conditionTags.length > 0 && (
+          <div className="tags-container">
+            {result.conditionTags.map((tag, index) => (
+              <span key={index} className="condition-tag">
+                {tag}
+              </span>
+            ))}
+          </div>
+        )}
+
+        {/* Pregnancy alert if applicable */}
+        {result.hasPregnancyAlert && (
+          <div className="pregnancy-alert">
+            <div className="alert-icon">⚠️</div>
+            <div className="alert-content">
+              <div className="alert-title">{t.pregnancyAlert}</div>
+              <div className="alert-text">{t.pregnancyWarning}</div>
+            </div>
+          </div>
+        )}
+
+        {/* Main result sections */}
         <div className="result-sections">
           <section className="result-section">
             <h3 className="section-title">{t.whyThisMatters}</h3>
@@ -59,7 +107,8 @@ function ResultScreen({ language, userInput, onStartOver }: ResultScreenProps) {
             </ul>
           </section>
 
-          <section className="result-section">
+          {/* Highlighted "When to see doctor" section */}
+          <section className="result-section doctor-section">
             <h3 className="section-title">{t.whenToSeeDoctor}</h3>
             <p className="section-text doctor-advice">{result.doctorAdvice}</p>
           </section>
@@ -76,18 +125,15 @@ function ResultScreen({ language, userInput, onStartOver }: ResultScreenProps) {
           </section>
         </div>
 
+        {/* Action buttons - Try Again and Download Report */}
         <div className="action-buttons">
-          <button className="secondary-btn save-btn">
-            {t.saveReport}
+          <button className="secondary-btn try-again-btn" onClick={onStartOver}>
+            {t.tryAgain}
           </button>
-          <button className="secondary-btn clinic-btn">
-            {t.findClinic}
+          <button className="secondary-btn download-btn" onClick={onDownloadReport}>
+            {t.downloadReport}
           </button>
         </div>
-
-        <button className="primary-btn start-over-btn" onClick={onStartOver}>
-          {t.startOver}
-        </button>
       </div>
     </div>
   );

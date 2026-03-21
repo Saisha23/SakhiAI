@@ -30,4 +30,7 @@ export interface Result {
   recommendations: string[];
   doctorAdvice: string;
   preventiveScreenings: string[];
+  riskScore: number; // 0-100 risk score
+  conditionTags: string[]; // Tags describing the condition
+  hasPregnancyAlert: boolean; // Whether pregnancy alert applies
 }

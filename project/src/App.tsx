@@ -5,6 +5,8 @@ import PregnancyCheckScreen from './screens/PregnancyCheckScreen';
 import BodySelectionScreen from './screens/BodySelectionScreen';
 import SymptomSelectionScreen from './screens/SymptomSelectionScreen';
 import ResultScreen from './screens/ResultScreen';
+import { generateResult } from './utils/resultEngine';
+import { generatePDF } from './utils/pdfGenerator';
 import './App.css';
 
 type Screen = 'home' | 'pregnancy' | 'body' | 'symptoms' | 'result';
@@ -36,6 +38,12 @@ function App() {
       additionalNotes: ''
     });
     setCurrentScreen('home');
+  };
+
+  const handleDownloadReport = () => {
+    const result = generateResult(userInput);
+    const timestamp = new Date().toISOString().slice(0, 10);
+    generatePDF(userInput.language, userInput, result, `SakhiAI-Report-${timestamp}.html`);
   };
 
   return (
@@ -84,6 +92,7 @@ function App() {
           language={userInput.language}
           userInput={userInput}
           onStartOver={resetApp}
+          onDownloadReport={handleDownloadReport}
         />
       )}
     </div>

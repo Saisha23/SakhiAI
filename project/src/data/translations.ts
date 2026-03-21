@@ -26,6 +26,43 @@ export const translations: Record<Language, Record<string, string>> = {
     saveReport: 'Save Report',
     findClinic: 'Find Nearby Clinic',
     startOver: 'Start Over',
+    tryAgain: 'Try Again',
+    downloadReport: 'Download Report',
+    // Result content translations
+    symptomsSummary: 'Symptoms Summary',
+    selectedSymptoms: 'Selected Symptoms',
+    riskScore: 'Risk Score',
+    conditionTags: 'Condition Tags',
+    pregnancyAlert: 'Pregnancy Alert',
+    pregnancyWarning: 'This condition may require special care during pregnancy. Please consult your doctor immediately.',
+    urgentExplanation: 'The symptoms you reported require immediate medical attention. These could indicate a serious condition that needs prompt evaluation.',
+    attentionExplanation: 'The symptoms you described should be evaluated by a doctor soon. While not immediately life-threatening, they require professional assessment.',
+    normalExplanation: 'The symptoms are generally mild. However, if they persist or worsen, please consult a healthcare provider.',
+    urgentRecommendations: [
+      'Visit the nearest emergency room or hospital immediately',
+      'Do not delay seeking medical care',
+      'Have someone accompany you if possible',
+      'Bring any medications you are currently taking'
+    ],
+    attentionRecommendations: [
+      'Schedule an appointment with your doctor within 2-3 days',
+      'Monitor your symptoms and note any changes',
+      'Rest and stay hydrated',
+      'Avoid strenuous activities until evaluated'
+    ],
+    normalRecommendations: [
+      'Get adequate rest and sleep (7-8 hours)',
+      'Stay well hydrated (8-10 glasses of water daily)',
+      'Eat a balanced, nutritious diet',
+      'Practice stress management techniques',
+      'Monitor symptoms and seek care if they worsen'
+    ],
+    urgentDoctorAdvice: 'Seek immediate medical care. Go to the emergency room or call emergency services.',
+    attentionDoctorAdvice: 'Book an appointment with your doctor within the next 2-3 days for evaluation.',
+    normalDoctorAdvice: 'If symptoms persist for more than a week or worsen, consult your doctor.',
+    screeningTitle: 'Recommended Health Screenings',
+    pregnancyScreenings: 'Regular prenatal check-ups, Ultrasound scans as advised',
+    generalScreenings: 'Annual health check-up and blood tests, Breast self-examination monthly, Pap smear every 3 years (for women 21-65), Mammogram (for women 40+), Blood pressure and diabetes screening, Thyroid function test',
   },
   hi: {
     appTitle: 'सखीAI',
@@ -52,6 +89,43 @@ export const translations: Record<Language, Record<string, string>> = {
     saveReport: 'रिपोर्ट सहेजें',
     findClinic: 'नजदीकी क्लिनिक खोजें',
     startOver: 'फिर से शुरू करें',
+    tryAgain: 'फिर से कोशिश करें',
+    downloadReport: 'रिपोर्ट डाउनलोड करें',
+    // Result content translations
+    symptomsSummary: 'लक्षणों का सारांश',
+    selectedSymptoms: 'चुने गए लक्षण',
+    riskScore: 'जोखिम स्कोर',
+    conditionTags: 'स्थिति टैग',
+    pregnancyAlert: 'गर्भावस्था सतर्कता',
+    pregnancyWarning: 'यह स्थिति गर्भावस्था के दौरान विशेष देखभाल की आवश्यकता हो सकती है। कृपया तुरंत अपने डॉक्टर से परामर्श करें।',
+    urgentExplanation: 'आपके द्वारा रिपोर्ट किए गए लक्षणों को तत्काल चिकित्सा ध्यान देने की आवश्यकता है। ये एक गंभीर स्थिति का संकेत दे सकते हैं।',
+    attentionExplanation: 'आपके द्वारा वर्णित लक्षणों का जल्द ही डॉक्टर द्वारा मूल्यांकन करना चाहिए। ये तुरंत जीवन के लिए खतरनाक नहीं हैं, लेकिन पेशेवर मूल्यांकन की आवश्यकता है।',
+    normalExplanation: 'लक्षण आम तौर पर हल्के होते हैं। हालांकि, यदि वे बने रहते हैं या बिगड़ जाते हैं, तो कृपया किसी स्वास्थ्य सेवा प्रदाता से परामर्श लें।',
+    urgentRecommendations: [
+      'तुरंत निकटतम आपातकालीन कक्ष या अस्पताल जाएं',
+      'चिकित्सा सेवा लेने में देरी न करें',
+      'यदि संभव हो तो किसी को अपने साथ ले जाएं',
+      'जो दवाएं आप ले रहे हैं उन्हें साथ लाएं'
+    ],
+    attentionRecommendations: [
+      'अगले 2-3 दिनों में अपने डॉक्टर से अपॉइंटमेंट लें',
+      'अपने लक्षणों पर निगरानी रखें और किसी भी बदलाव को नोट करें',
+      'आराम करें और हाइड्रेटेड रहें',
+      'मूल्यांकन होने तक कड़ी मेहनत वाली गतिविधियों से बचें'
+    ],
+    normalRecommendations: [
+      'पर्याप्त आराम और नींद लें (7-8 घंटे)',
+      'अच्छी तरह से हाइड्रेटेड रहें (प्रतिदिन 8-10 गिलास पानी)',
+      'संतुलित, पौष्टिक आहार खाएं',
+      'तनाव प्रबंधन तकनीकों का अभ्यास करें',
+      'लक्षणों पर नजर रखें और यदि वे बिगड़ते हैं तो देखभाल लें'
+    ],
+    urgentDoctorAdvice: 'तुरंत चिकित्सा सेवा लें। आपातकालीन कक्ष में जाएं या आपातकालीन सेवाओं को कॉल करें।',
+    attentionDoctorAdvice: 'मूल्यांकन के लिए अगले 2-3 दिनों में अपने डॉक्टर के साथ अपॉइंटमेंट बुक करें।',
+    normalDoctorAdvice: 'यदि लक्षण एक सप्ताह से अधिक समय तक बने रहते हैं या बिगड़ते हैं, तो अपने डॉक्टर से परामर्श लें।',
+    screeningTitle: 'अनुशंसित स्वास्थ्य जांच',
+    pregnancyScreenings: 'नियमित प्रसवपूर्व जांच, सलाह के अनुसार अल्ट्रासाउंड स्कैन',
+    generalScreenings: 'वार्षिक स्वास्थ्य जांच और रक्त परीक्षण, मासिक स्तन आत्म-परीक्षा, हर 3 साल में पैप स्मीयर (21-65 वर्ष की महिलाओं के लिए), मैमोग्राम (40+ वर्ष की महिलाओं के लिए), रक्त दबाव और मधुमेह जांच, थायराइड फ़ंक्शन परीक्षण',
   },
   ta: {
     appTitle: 'சகிAI',
@@ -78,6 +152,43 @@ export const translations: Record<Language, Record<string, string>> = {
     saveReport: 'அறிக்கையை சேமிக்கவும்',
     findClinic: 'அருகிலுள்ள மருத்துவமனையைக் கண்டறியவும்',
     startOver: 'மீண்டும் தொடங்கவும்',
+    tryAgain: 'மீண்டும் முயற்சி செய்யவும்',
+    downloadReport: 'அறிக்கையைப் பதிவிறக்கவும்',
+    // Result content translations
+    symptomsSummary: 'அறிகுறிகளின் சுருக்கம்',
+    selectedSymptoms: 'தேர்ந்தெடுக்கப்பட்ட அறிகுறிகள்',
+    riskScore: 'ஆபத்து மதிப்பெண்',
+    conditionTags: 'நிலை குறிச்சொற்கள்',
+    pregnancyAlert: 'கர்ப்பகால எச்சரிக்கை',
+    pregnancyWarning: 'இந்த நிலையில் கர்ப்பத்தின் போது சிறப்புக் கவனிப்பு தேவைப்படலாம். உடனடியாக உங்கள் மருத்துவரைப் பயணிக்கவும்.',
+    urgentExplanation: 'நீங்கள் குறிப்பிட்ட அறிகுறிகளுக்கு உடனடி மருத்துவ கவனிப்பு தேவை. இது கடுமையான நிலையைக் குறிக்கலாம்.',
+    attentionExplanation: 'நீங்கள் விவரித்த அறிகுறிகளை விரைவில் மருத்துவரால் மதிப்பீடு செய்ய வேண்டும். இவை உடனடியாக உயிருக்கு ஆபத்து அல்ல, ஆனால் தொழிலாளர் மதிப்பீடு தேவை.',
+    normalExplanation: 'அறிகுறிகள் பொதுவாக இலகுவாக உள்ளன. இருப்பினும், அவை நீடித்தால் அல்லது மோசமாக இருந்தால், தயவுசெய்து சுகாதார சேவை வழங்குநரைப் பயணிக்கவும்.',
+    urgentRecommendations: [
+      'உடனடியாக அருகிலுள்ள அவசரநிலை அறையை அல்லது மருத்துவமனையை பயணிக்கவும்',
+      'மருத்துவ சேவை பெறுவதில் தாமதம் செய்யாதீர்கள்',
+      'முடிந்தால் யாரையாவது உங்களுடன் அழைத்துச் செல்லவும்',
+      'நீங்கள் தற்போது எடுக்கும் எந்த மருந்துகளையும் கொண்டு வாருங்கள்'
+    ],
+    attentionRecommendations: [
+      'அடுத்த 2-3 நாட்களில் உங்கள் மருத்துவரிடம் அப்பாயின்ட்மென்ட் பெற்றுக் கொள்ளவும்',
+      'உங்கள் அறிகுறிகளை கண்காணித்து எந்த மாற்றத்தையும் குறிப்பிடவும்',
+      'ஓய்வெடுங்கள் மற்றும் நீரேற்றமாக இருங்கள்',
+      'மதிப்பீடு வரை கடின வேலை செய்யாதீர்கள்'
+    ],
+    normalRecommendations: [
+      'போதுமான ஓய்வு மற்றும் தூக்கம் (7-8 மணிநேரம்)',
+      'நன்கு நீரேற்றமாக இருங்கள் (தினசரி 8-10 கிளாஸ் தண்ணீர்)',
+      'சமநிலையான, சத்துணவான உணவைச் சாப்பிடுங்கள்',
+      'மன அழுத்த மேலாண்மை நுட்பங்களை பயிற்சி செய்யுங்கள்',
+      'அறிகுறிகளைக் கண்காணித்து மோசமாக இருந்தால் சேவை பெறவும்'
+    ],
+    urgentDoctorAdvice: 'உடனடி மருத்துவ சேவை பெறுங்கள். அவசரநிலை அறைக்குச் செல்லவும் அல்லது அவசரச் சேவைகளை அழைக்கவும்.',
+    attentionDoctorAdvice: 'மதிப்பீட்டுக்கு அடுத்த 2-3 நாட்களில் உங்கள் மருத்துவரிடம் அப்பாயின்ட்மென்ட் பெற்றுக் கொள்ளவும்.',
+    normalDoctorAdvice: 'அறிகுறிகள் ஒரு வாரத்திற்கு மேல் நீடித்தால் அல்லது மோசமாக இருந்தால், உங்கள் மருத்துவரைப் பயணிக்கவும்.',
+    screeningTitle: 'பரிந்துரைக்கப்பட்ட சுகாதார பரிசோதनைகள்',
+    pregnancyScreenings: 'வழக்கமான பிரसவ பரிசோதனைகள், ஆலோசனை கேட்ட அल்ட்ராசவுண்ட் ஸ்கேன்கள்',
+    generalScreenings: 'வার்ષிக சுகாதார பரிசோதனை மற்றும் இரத்த பரிசோதனைகள், மாதாந்திர மார்பக சுயசோதனை, ஒவ்வொரு 3 ஆண்டுகளுக்கு ஒரு முறை பாப் ஸ்மேர் (21-65 வயதுடைய பெண்களுக்கு), மேமோகிராம் (40 வயது மற்றும் அதற்கு மேல் உள்ள பெண்களுக்கு), இரத்த அழுத்தம் மற்றும் நீரிழிவு பரிசோதனை, தைராய்டு செயல்பாடு பரிசோதனை',
   },
   bn: {
     appTitle: 'সখীAI',
@@ -104,5 +215,42 @@ export const translations: Record<Language, Record<string, string>> = {
     saveReport: 'রিপোর্ট সংরক্ষণ করুন',
     findClinic: 'কাছাকাছি ক্লিনিক খুঁজুন',
     startOver: 'আবার শুরু করুন',
+    tryAgain: 'আবার চেষ্টা করুন',
+    downloadReport: 'রিপোর্ট ডাউনলোড করুন',
+    // Result content translations
+    symptomsSummary: 'লক্ষণের সারাংশ',
+    selectedSymptoms: 'নির্বাচিত লক্ষণ',
+    riskScore: 'ঝুঁকি স্কোর',
+    conditionTags: 'অবস্থা ট্যাগ',
+    pregnancyAlert: 'গর্ভাবস্থার সতর্কতা',
+    pregnancyWarning: 'এই অবস্থায় গর্ভাবস্থার সময় বিশেষ যত্নের প্রয়োজন হতে পারে। অবিলম্বে আপনার ডাক্তারের সাথে পরামর্শ করুন।',
+    urgentExplanation: 'আপনার রিপোর্ট করা লক্ষণগুলির জন্য তাৎক্ষণিক চিকিৎসা মনোযোগের প্রয়োজন। এটি একটি গুরুতর অবস্থা নির্দেশ করতে পারে।',
+    attentionExplanation: 'আপনি যে লক্ষণগুলি বর্ণনা করেছেন তা শীঘ্রই একজন ডাক্তার দ্বারা মূল্যায়ন করা উচিত। যদিও তাৎক্ষণিক জীবনঘাতী নয়, তবে পেশাদার মূল্যায়নের প্রয়োজন।',
+    normalExplanation: 'লক্ষণগুলি সাধারণত মৃদু। তবে, যদি তারা অব্যাহত থাকে বা খারাপ হয়, তবে অনুগ্রহ করে একজন স্বাস্থ্যসেবা প্রদানকারীর সাথে পরামর্শ করুন।',
+    urgentRecommendations: [
+      'অবিলম্বে নিকটতম জরুরি বিভাগ বা হাসপাতালে যান',
+      'চিকিৎসা সেবা গ্রহণে দেরি করবেন না',
+      'সম্ভব হলে কাউকে আপনার সাথে সঙ্গ করুন',
+      'আপনি যে সমস্ত ওষুধ গ্রহণ করছেন তা নিয়ে আসুন'
+    ],
+    attentionRecommendations: [
+      'পরবর্তী ২-३ দিনের মধ্যে আপনার ডাক্তারের সাথে অ্যাপয়েন্টমেন্ট করুন',
+      'আপনার লক্ষণগুলি পর্যবেক্ষণ করুন এবং যেকোনো পরিবর্তন নোট করুন',
+      'বিশ্রাম করুন এবং হাইড্রেটেড থাকুন',
+      'মূল্যায়ন হওয়া পর্যন্ত কঠোর পরিশ্রম এড়িয়ে চলুন'
+    ],
+    normalRecommendations: [
+      'পর্যাপ্ত বিশ্রাম এবং ঘুম পান (7-8 ঘন্টা)',
+      'ভালোভাবে হাইড্রেটেড থাকুন (প্রতিদিন 8-10 গ্লাস জল)',
+      'সুষম, পুষ্টিকর খাবার খান',
+      'স্ট্রেস ম্যানেজমেন্ট কৌশল অনুশীলন করুন',
+      'লক্ষণগুলি পর্যবেক্ষণ করুন এবং খারাপ হলে যত্ন নিন'
+    ],
+    urgentDoctorAdvice: 'তাৎক্ষণিক চিকিৎসা সেবা নিন। জরুরি বিভাগে যান বা জরুরি পরিষেবাগুলিতে কল করুন।',
+    attentionDoctorAdvice: 'মূল্যায়নের জন্য পরবর্তী ২-३ দিনের মধ্যে আপনার ডাক্তারের সাথে অ্যাপয়েন্টমেন্ট করুন।',
+    normalDoctorAdvice: 'যদি লক্ষণগুলি এক সপ্তাহের বেশি সময় ধরে চলতে থাকে বা খারাপ হয়, তবে আপনার ডাক্তারের সাথে পরামর্শ করুন।',
+    screeningTitle: 'প্রস্তাবিত স্বাস্থ্য পরীক্ষা',
+    pregnancyScreenings: 'নিয়মিত প্রসবপূর্ব চেক-আপ, পরামর্শ অনুযায়ী আল্ট্রাসাউন্ড স্কেন',
+    generalScreenings: 'বার্ষিক স্বাস্থ্য পরীক্ষা এবং রক্ত পরীক্ষা, মাসিক স্তন স্ব-পরীক্ষা, প্রতি 3 বছরে প্যাপ স্মিয়ার (21-65 বছর বয়সী মহিলাদের জন্য), ম্যামোগ্রাম (40+ বছর বয়সী মহিলাদের জন্য), রক্তচাপ এবং ডায়াবেটিস স্ক্রীনিং, থাইরয়েড ফাংশন পরীক্ষা',
   },
 };

@@ -17,6 +17,15 @@ export function generateResult(input: UserInput): Result {
     urgency = 'attention';
   }
 
+  // Calculate risk score (0-100)
+  const riskScore = calculateRiskScore(selectedSymptomObjects, input.isPregnant);
+
+  // Generate condition tags
+  const conditionTags = generateConditionTags(selectedArea, selectedSymptomObjects, urgency);
+
+  // Check for pregnancy alert
+  const hasPregnancyAlert = input.isPregnant && urgency !== 'normal';
+
   const symptomNames = selectedSymptomObjects.map(s => s.name).join(', ');
 
   const explanations = {
@@ -71,6 +80,55 @@ export function generateResult(input: UserInput): Result {
     explanation: explanations[urgency],
     recommendations: recommendationsByUrgency[urgency],
     doctorAdvice: doctorAdviceByUrgency[urgency],
-    preventiveScreenings
+    preventiveScreenings,
+    riskScore,
+    conditionTags,
+    hasPregnancyAlert
   };
+}
+
+function calculateRiskScore(symptoms: typeof bodyAreas[0]['symptoms'], isPregnant: boolean | null): number {
+  let score = 0;
+
+  // Base score from symptoms
+  const seriousCount = symptoms.filter(s => s.severity === 'serious').length;
+  const moderateCount = symptoms.filter(s => s.severity === 'moderate').length;
+
+  score += seriousCount * 30;
+  score += moderateCount * 15;
+
+  // Add pregnancy factor
+  if (isPregnant && seriousCount > 0) {
+    score = Math.min(100, score + 15);
+  }
+
+  return Math.min(100, score);
+}
+
+function generateConditionTags(area: typeof bodyAreas[0] | undefined, symptoms: typeof bodyAreas[0]['symptoms'], urgency: string): string[] {
+  const tags: string[] = [];
+
+  if (!area) return tags;
+
+  // Add body area tag
+  tags.push(`${area.name} related`);
+
+  // Add urgency tag
+  if (urgency === 'urgent') {
+    tags.push('High Priority');
+  } else if (urgency === 'attention') {
+    tags.push('Moderate Priority');
+  } else {
+    tags.push('Low Priority');
+  }
+
+  // Add symptom severity tags
+  if (symptoms.some(s => s.severity === 'serious')) {
+    tags.push('Serious Symptoms');
+  }
+  if (symptoms.some(s => s.severity === 'moderate')) {
+    tags.push('Moderate Symptoms');
+  }
+
+  return tags;
 }
