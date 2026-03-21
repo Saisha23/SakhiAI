@@ -24,10 +24,24 @@ export interface UserInput {
   additionalNotes: string;
 }
 
-export interface Result {
-  urgency: 'urgent' | 'attention' | 'normal';
-  explanation: string;
+export type Urgency = 'urgent' | 'moderate' | 'normal';
+
+export interface BackendResult {
+  urgency: Urgency;
+  score: number;
+  summary: string;
+  why: string;
   recommendations: string[];
-  doctorAdvice: string;
-  preventiveScreenings: string[];
+  possible_conditions: string[];
+  when_to_see_doctor: string;
+}
+
+export interface Result {
+  urgency: Urgency;
+  score: number;
+  summary: string;
+  why: string;
+  recommendations: string[];
+  possible_conditions: string[];
+  when_to_see_doctor: string;
 }

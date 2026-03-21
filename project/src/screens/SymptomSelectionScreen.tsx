@@ -99,6 +99,7 @@ function SymptomSelectionScreen({
             className="primary-btn continue-btn"
             onClick={onContinue}
             disabled={selectedSymptoms.length === 0}
+            style={{ cursor: selectedSymptoms.length === 0 ? 'not-allowed' : 'pointer' }}
           >
             {t.getResults}
           </button>
