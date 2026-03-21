@@ -10,13 +10,13 @@ interface BodySelectionScreenProps {
 function BodySelectionScreen({ language, onSelect, onBack }: BodySelectionScreenProps) {
   const t = translations[language];
 
-  const bodyParts: { id: BodyPart; label: string; top: string; left: string }[] = [
-    { id: 'head', label: 'Head', top: '8%', left: '50%' },
-    { id: 'chest', label: 'Chest', top: '25%', left: '50%' },
-    { id: 'abdomen', label: 'Abdomen', top: '40%', left: '50%' },
-    { id: 'pelvis', label: 'Pelvis', top: '52%', left: '50%' },
-    { id: 'legs', label: 'Legs', top: '75%', left: '50%' },
-    { id: 'skin', label: 'Skin', top: '92%', left: '50%' },
+  const bodyParts: { id: BodyPart; labelKey: string; top: string; left: string }[] = [
+    { id: 'head', labelKey: 'head', top: '8%', left: '50%' },
+    { id: 'chest', labelKey: 'chest', top: '25%', left: '50%' },
+    { id: 'abdomen', labelKey: 'abdomen', top: '40%', left: '50%' },
+    { id: 'pelvis', labelKey: 'pelvis', top: '52%', left: '50%' },
+    { id: 'legs', labelKey: 'legs', top: '75%', left: '50%' },
+    { id: 'skin', labelKey: 'skin', top: '92%', left: '50%' },
   ];
 
   return (
@@ -39,7 +39,6 @@ function BodySelectionScreen({ language, onSelect, onBack }: BodySelectionScreen
               <rect x="70" y="170" width="25" height="130" rx="8" fill="#FFE4E4" stroke="#E8B4D4" strokeWidth="2" />
               <rect x="105" y="170" width="25" height="130" rx="8" fill="#FFE4E4" stroke="#E8B4D4" strokeWidth="2" />
               <circle cx="50" cy="380" r="15" fill="#E8B4D4" opacity="0.3" />
-              <text x="50" y="385" fontSize="10" textAnchor="middle" fill="#666">Skin</text>
             </svg>
 
             {bodyParts.map((part) => (
@@ -49,7 +48,7 @@ function BodySelectionScreen({ language, onSelect, onBack }: BodySelectionScreen
                 style={{ top: part.top, left: part.left }}
                 onClick={() => onSelect(part.id)}
               >
-                {part.label}
+                {t[part.labelKey as keyof typeof t] || part.labelKey}
               </button>
             ))}
           </div>

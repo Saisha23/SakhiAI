@@ -9,11 +9,11 @@ interface HomeScreenProps {
 
 function HomeScreen({ language, onLanguageChange, onStart }: HomeScreenProps) {
   const t = translations[language];
-  const languages: { code: Language; name: string }[] = [
-    { code: 'en', name: 'English' },
-    { code: 'hi', name: 'हिन्दी' },
-    { code: 'ta', name: 'தமிழ்' },
-    { code: 'bn', name: 'বাংলা' },
+  const languages: { code: Language; nameKey: string }[] = [
+    { code: 'en', nameKey: 'english' },
+    { code: 'hi', nameKey: 'hindi' },
+    { code: 'ta', nameKey: 'tamil' },
+    { code: 'bn', nameKey: 'bengali' },
   ];
 
   return (
@@ -36,7 +36,7 @@ function HomeScreen({ language, onLanguageChange, onStart }: HomeScreenProps) {
                 className={`language-btn ${language === lang.code ? 'active' : ''}`}
                 onClick={() => onLanguageChange(lang.code)}
               >
-                {lang.name}
+                {t[lang.nameKey as keyof typeof t] || lang.nameKey}
               </button>
             ))}
           </div>
@@ -47,7 +47,7 @@ function HomeScreen({ language, onLanguageChange, onStart }: HomeScreenProps) {
         </button>
 
         <div className="disclaimer">
-          <p>This app provides general health information and is not a substitute for professional medical advice.</p>
+          <p>{t.disclaimer}</p>
         </div>
       </div>
     </div>

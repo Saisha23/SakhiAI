@@ -1,6 +1,7 @@
 import type { Language, BodyPart } from '../types';
 import { translations } from '../data/translations';
 import { bodyAreas } from '../data/symptoms';
+import { getSymptomName } from '../data/symptomTranslations';
 
 interface SymptomSelectionScreenProps {
   language: Language;
@@ -61,7 +62,7 @@ function SymptomSelectionScreen({
 
         <div className="question-section">
           <h2 className="question-title">{t.selectSymptoms}</h2>
-          <p className="subtitle">Area: {area?.name}</p>
+          <p className="subtitle">{t.areaLabel}: {area ? t[area.id as keyof typeof t] || area.name : ''}</p>
 
           <div className="symptoms-list">
             {area?.symptoms.map(symptom => (
@@ -76,7 +77,7 @@ function SymptomSelectionScreen({
                 }}
               >
                 <span className="symptom-icon">{getSeverityIcon(symptom.severity)}</span>
-                <span className="symptom-name">{symptom.name}</span>
+                <span className="symptom-name">{getSymptomName(symptom.id, language)}</span>
                 {selectedSymptoms.includes(symptom.id) && (
                   <span className="check-icon">✓</span>
                 )}
@@ -90,7 +91,7 @@ function SymptomSelectionScreen({
               className="notes-input"
               value={additionalNotes}
               onChange={(e) => onNotesChange(e.target.value)}
-              placeholder="Describe any other symptoms or concerns..."
+              placeholder={t.describeSymptoms}
               rows={4}
             />
           </div>

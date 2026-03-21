@@ -1,6 +1,6 @@
 import type { Language } from '../types';
 
-export const translations: Record<Language, Record<string, string>> = {
+export const translations: Record<Language, Record<string, any>> = {
   en: {
     appTitle: 'SakhiAI',
     tagline: 'AI Health Companion for Women',
@@ -28,6 +28,28 @@ export const translations: Record<Language, Record<string, string>> = {
     startOver: 'Start Over',
     tryAgain: 'Try Again',
     downloadReport: 'Download Report',
+    disclaimer: 'This app provides general health information and is not a substitute for professional medical advice.',
+    askSakhi: 'Ask Sakhi',
+    // Body parts
+    head: 'Head',
+    chest: 'Chest',
+    abdomen: 'Abdomen',
+    pelvis: 'Pelvis',
+    legs: 'Legs',
+    skin: 'Skin',
+    // Language names
+    english: 'English',
+    hindi: 'हिन्दी',
+    tamil: 'தமிழ்',
+    bengali: 'বাংলা',
+    // Body selection area label
+    areaLabel: 'Area',
+    // Placeholder text
+    describeSymptoms: 'Describe any other symptoms or concerns...',
+    // Risk levels
+    riskHigh: 'High',
+    riskModerate: 'Moderate',
+    riskLow: 'Low',
     // Result content translations
     symptomsSummary: 'Symptoms Summary',
     selectedSymptoms: 'Selected Symptoms',
@@ -91,6 +113,28 @@ export const translations: Record<Language, Record<string, string>> = {
     startOver: 'फिर से शुरू करें',
     tryAgain: 'फिर से कोशिश करें',
     downloadReport: 'रिपोर्ट डाउनलोड करें',
+    disclaimer: 'यह ऐप सामान्य स्वास्थ्य जानकारी प्रदान करता है और पेशेवर चिकित्सा सलाह का विकल्प नहीं है।',
+    askSakhi: 'सखी से पूछें',
+    // Body parts
+    head: 'सिर',
+    chest: 'छाती',
+    abdomen: 'पेट',
+    pelvis: 'कमर',
+    legs: 'पैर',
+    skin: 'त्वचा',
+    // Language names
+    english: 'English',
+    hindi: 'हिन्दी',
+    tamil: 'தமிழ்',
+    bengali: 'বাংলা',
+    // Body selection area label
+    areaLabel: 'क्षेत्र',
+    // Placeholder text
+    describeSymptoms: 'किसी भी अन्य लक्षण या चिंताओं का वर्णन करें...',
+    // Risk levels
+    riskHigh: 'उच्च',
+    riskModerate: 'मध्यम',
+    riskLow: 'कम',
     // Result content translations
     symptomsSummary: 'लक्षणों का सारांश',
     selectedSymptoms: 'चुने गए लक्षण',
@@ -110,7 +154,7 @@ export const translations: Record<Language, Record<string, string>> = {
     attentionRecommendations: [
       'अगले 2-3 दिनों में अपने डॉक्टर से अपॉइंटमेंट लें',
       'अपने लक्षणों पर निगरानी रखें और किसी भी बदलाव को नोट करें',
-      'आराम करें और हाइड्रेटेड रहें',
+      'आराम करें और ह��इड्रेटेड रहें',
       'मूल्यांकन होने तक कड़ी मेहनत वाली गतिविधियों से बचें'
     ],
     normalRecommendations: [
@@ -154,6 +198,28 @@ export const translations: Record<Language, Record<string, string>> = {
     startOver: 'மீண்டும் தொடங்கவும்',
     tryAgain: 'மீண்டும் முயற்சி செய்யவும்',
     downloadReport: 'அறிக்கையைப் பதிவிறக்கவும்',
+    disclaimer: 'இந்த பயன்பாடு பொதுவான சுகாதார தகவலை வழங்குகிறது மற்றும் தொழிலாட சிகிச்சை ஆலோசனைக்கு பதிலாகவில்லை.',
+    askSakhi: 'சகியிடம் கேளுங்கள்',
+    // Body parts
+    head: 'தலை',
+    chest: 'மார்பு',
+    abdomen: 'வயிறு',
+    pelvis: 'இடுப்பு',
+    legs: 'கால்கள்',
+    skin: 'சருமம்',
+    // Language names
+    english: 'English',
+    hindi: 'हिन्दी',
+    tamil: 'தமிழ்',
+    bengali: 'বাংলা',
+    // Body selection area label
+    areaLabel: 'பகுதி',
+    // Placeholder text
+    describeSymptoms: 'வேறு ஏதேனும் அறிகுறிகளை அல்லது கவலைகளை விவரிக்கவும்...',
+    // Risk levels
+    riskHigh: 'உच்சம்',
+    riskModerate: 'மிதமான',
+    riskLow: 'குறைந்த',
     // Result content translations
     symptomsSummary: 'அறிகுறிகளின் சுருக்கம்',
     selectedSymptoms: 'தேர்ந்தெடுக்கப்பட்ட அறிகுறிகள்',
@@ -183,11 +249,11 @@ export const translations: Record<Language, Record<string, string>> = {
       'மன அழுத்த மேலாண்மை நுட்பங்களை பயிற்சி செய்யுங்கள்',
       'அறிகுறிகளைக் கண்காணித்து மோசமாக இருந்தால் சேவை பெறவும்'
     ],
-    urgentDoctorAdvice: 'உடனடி மருத்துவ சேவை பெறுங்கள். அவசரநிலை அறைக்குச் செல்லவும் அல்லது அவசரச் சேவைகளை அழைக்கவும்.',
+    urgentDoctorAdvice: '��டனடி மருத்துவ சேவை பெறுங்கள். அவசரநிலை அறைக்குச் செல்லவும் அல்லது அவசரச் சேவைகளை அழைக்கவும்.',
     attentionDoctorAdvice: 'மதிப்பீட்டுக்கு அடுத்த 2-3 நாட்களில் உங்கள் மருத்துவரிடம் அப்பாயின்ட்மென்ட் பெற்றுக் கொள்ளவும்.',
     normalDoctorAdvice: 'அறிகுறிகள் ஒரு வாரத்திற்கு மேல் நீடித்தால் அல்லது மோசமாக இருந்தால், உங்கள் மருத்துவரைப் பயணிக்கவும்.',
     screeningTitle: 'பரிந்துரைக்கப்பட்ட சுகாதார பரிசோதनைகள்',
-    pregnancyScreenings: 'வழக்கமான பிரसவ பரிசோதனைகள், ஆலோசனை கேட்ட அल்ட்ராசவுண்ட் ஸ்கேன்கள்',
+    pregnancyScreenings: 'வழக்கமான பிரसவ பரிசோதனைகள், ஆலோ���னை கேட்ட அल்ட்ராசவுண்ட் ஸ்கேன்கள்',
     generalScreenings: 'வার்ષிக சுகாதார பரிசோதனை மற்றும் இரத்த பரிசோதனைகள், மாதாந்திர மார்பக சுயசோதனை, ஒவ்வொரு 3 ஆண்டுகளுக்கு ஒரு முறை பாப் ஸ்மேர் (21-65 வயதுடைய பெண்களுக்கு), மேமோகிராம் (40 வயது மற்றும் அதற்கு மேல் உள்ள பெண்களுக்கு), இரத்த அழுத்தம் மற்றும் நீரிழிவு பரிசோதனை, தைராய்டு செயல்பாடு பரிசோதனை',
   },
   bn: {
@@ -217,6 +283,28 @@ export const translations: Record<Language, Record<string, string>> = {
     startOver: 'আবার শুরু করুন',
     tryAgain: 'আবার চেষ্টা করুন',
     downloadReport: 'রিপোর্ট ডাউনলোড করুন',
+    disclaimer: 'এই অ্যাপটি সাধারণ স্বাস্থ্য তথ্য প্রদান করে এবং পেশাদার চিকিৎসা পরামর্শের বিকল্প নয়।',
+    askSakhi: 'সখীকে জিজ্ঞাসা করুন',
+    // Body parts
+    head: 'মাথা',
+    chest: 'বুক',
+    abdomen: 'পেট',
+    pelvis: 'কোমর',
+    legs: 'পা',
+    skin: 'ত্বক',
+    // Language names
+    english: 'English',
+    hindi: 'हिन्दी',
+    tamil: 'தமிழ்',
+    bengali: 'বাংলা',
+    // Body selection area label
+    areaLabel: 'এলাকা',
+    // Placeholder text
+    describeSymptoms: 'অন্যান্য উপসর্গ বা উদ্বেগের বর্ণনা দিন...',
+    // Risk levels
+    riskHigh: 'উচ্চ',
+    riskModerate: 'মধ্যম',
+    riskLow: 'কম',
     // Result content translations
     symptomsSummary: 'লক্ষণের সারাংশ',
     selectedSymptoms: 'নির্বাচিত লক্ষণ',
@@ -247,7 +335,7 @@ export const translations: Record<Language, Record<string, string>> = {
       'লক্ষণগুলি পর্যবেক্ষণ করুন এবং খারাপ হলে যত্ন নিন'
     ],
     urgentDoctorAdvice: 'তাৎক্ষণিক চিকিৎসা সেবা নিন। জরুরি বিভাগে যান বা জরুরি পরিষেবাগুলিতে কল করুন।',
-    attentionDoctorAdvice: 'মূল্যায়নের জন্য পরবর্তী ২-३ দিনের মধ্যে আপনার ডাক্তারের সাথে অ্যাপয়েন্টমেন্ট করুন।',
+    attentionDoctorAdvice: 'মূল্যায়নের জন্য পরবর্তী ২-३ দিনের মধ্যে আপনার ডাক্তারের সাথ��� অ্যাপয়েন্টমেন্ট করুন।',
     normalDoctorAdvice: 'যদি লক্ষণগুলি এক সপ্তাহের বেশি সময় ধরে চলতে থাকে বা খারাপ হয়, তবে আপনার ডাক্তারের সাথে পরামর্শ করুন।',
     screeningTitle: 'প্রস্তাবিত স্বাস্থ্য পরীক্ষা',
     pregnancyScreenings: 'নিয়মিত প্রসবপূর্ব চেক-আপ, পরামর্শ অনুযায়ী আল্ট্রাসাউন্ড স্কেন',

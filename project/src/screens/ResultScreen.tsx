@@ -32,9 +32,9 @@ function ResultScreen({ language, userInput, onStartOver, onDownloadReport }: Re
   };
 
   const getRiskLevel = (score: number) => {
-    if (score >= 70) return 'High';
-    if (score >= 40) return 'Moderate';
-    return 'Low';
+    if (score >= 70) return t.riskHigh;
+    if (score >= 40) return t.riskModerate;
+    return t.riskLow;
   };
 
   return (
