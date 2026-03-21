@@ -2,7 +2,7 @@
 
 ### *Every woman deserves a friend who understands her health.*
 
-SakhiAI is an AI-powered health companion for Indian women — designed for rural, semi-urban, and urban users alike. It helps women identify **general and pregnancy-related symptoms**, detect red flags, and get guidance in their own language *(currently supports Hindi, Tamil, Bengali, and English)* — before it's too late.
+SakhiAI is an AI-powered health companion for Indian women — designed for rural, semi-urban, and urban users alike. It helps women identify **pregnancy-related symptoms**, detect red flags, and get guidance in their own language *(currently supports Hindi, Tamil, Bengali, and English)* — before it's too late.
 
 ---
 
