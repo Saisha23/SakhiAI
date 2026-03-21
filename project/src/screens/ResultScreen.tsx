@@ -14,25 +14,31 @@ function ResultScreen({ language, userInput, onStartOver }: ResultScreenProps) {
   const [result, setResult] = useState<BackendResult | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [retryCount, setRetryCount] = useState(0);
+
+  const fetchResult = async () => {
+    try {
+      setLoading(true);
+      setError(null);
+      const data = await analyzeSymptoms(userInput);
+      setResult(data);
+    } catch (err) {
+      const errorMessage = err instanceof Error ? err.message : 'Failed to analyze symptoms';
+      setError(errorMessage);
+      console.error('API Error:', err);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   useEffect(() => {
-    const fetchResult = async () => {
-      try {
-        setLoading(true);
-        setError(null);
-        const data = await analyzeSymptoms(userInput);
-        setResult(data);
-      } catch (err) {
-        const errorMessage = err instanceof Error ? err.message : 'Failed to analyze symptoms';
-        setError(errorMessage);
-        console.error('API Error:', err);
-      } finally {
-        setLoading(false);
-      }
-    };
-
     fetchResult();
   }, [userInput]);
+
+  const handleRetry = () => {
+    setRetryCount(retryCount + 1);
+    fetchResult();
+  };
 
   const getUrgencyColor = (urgency: string) => {
     switch (urgency) {
@@ -115,9 +121,22 @@ function ResultScreen({ language, userInput, onStartOver }: ResultScreenProps) {
             <div className="error-icon">⚠️</div>
             <h2 className="error-title">Unable to Analyze</h2>
             <p className="error-message">{error}</p>
-            <button className="primary-btn" onClick={onStartOver}>
-              Try Again
-            </button>
+            <div className="error-help">
+              <p className="error-help-title">How to fix:</p>
+              <ul className="error-help-list">
+                <li>Check that your backend server is running on port 8000</li>
+                <li>Verify the API_URL environment variable is set correctly</li>
+                <li>Check your internet connection</li>
+              </ul>
+            </div>
+            <div className="error-buttons">
+              <button className="primary-btn" onClick={handleRetry}>
+                {retryCount > 0 ? 'Retry Again' : 'Retry'}
+              </button>
+              <button className="secondary-btn" onClick={onStartOver}>
+                Start Over
+              </button>
+            </div>
           </div>
         </div>
       </div>
